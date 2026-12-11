@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  AuthUser,
   DeliveryAddress,
   Language,
   Restaurant,
@@ -13,18 +14,22 @@ interface DiscoveryViewProps {
   restaurants: Restaurant[];
   selectedAddress: DeliveryAddress;
   language: Language;
+  authUser: AuthUser | null;
   onToggleLanguage: () => void;
   onOpenAddressPicker: () => void;
   onSelectRestaurant: (restaurantId: string) => void;
+  onOpenAccount: () => void;
 }
 
 export function DiscoveryView({
   restaurants,
   selectedAddress,
   language,
+  authUser,
   onToggleLanguage,
   onOpenAddressPicker,
   onSelectRestaurant,
+  onOpenAccount,
 }: DiscoveryViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
@@ -91,21 +96,41 @@ export function DiscoveryView({
             </div>
           </button>
 
-          {/* EN / BM Language Toggle */}
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant/60 transition-colors duration-state-change shrink-0"
-            aria-label="Switch language"
-          >
-            <span
-              className="material-symbols-outlined text-[16px] text-light-primary"
-              aria-hidden="true"
+          <div className="flex items-center gap-2 shrink-0">
+            {/* EN / BM Language Toggle */}
+            <button
+              type="button"
+              onClick={onToggleLanguage}
+              className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-full bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant/60 transition-colors duration-state-change shrink-0 whitespace-nowrap"
+              aria-label="Switch language"
             >
-              translate
-            </span>
-            <span className="font-label text-label-md">{language}</span>
-          </button>
+              <span
+                className="material-symbols-outlined text-[16px] text-light-primary"
+                aria-hidden="true"
+              >
+                translate
+              </span>
+              <span className="font-label text-label-md">{language}</span>
+            </button>
+
+            {/* Sign In / Account Trigger */}
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              className={`inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full font-label text-label-md transition-colors duration-state-change shrink-0 whitespace-nowrap ${
+                authUser
+                  ? 'bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary'
+                  : 'bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                {authUser ? 'person' : 'login'}
+              </span>
+              <span className="max-w-[96px] truncate">
+                {authUser ? authUser.name.split(' ')[0] : t.signIn}
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 

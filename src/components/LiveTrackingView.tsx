@@ -46,7 +46,7 @@ export function LiveTrackingView({
           local_shipping
         </span>
         <p className="font-title text-title-md text-light-on-surface">
-          No active orders yet
+          No orders yet
         </p>
         <button
           type="button"

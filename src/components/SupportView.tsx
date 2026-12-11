@@ -20,7 +20,7 @@ export function SupportView({
   onBackToExplore,
 }: SupportViewProps) {
   const [selectedOrderId, setSelectedOrderId] = useState(
-    preselectedOrderId || orders[0]?.id || 'ORD-1002'
+    preselectedOrderId || orders[0]?.id || ''
   );
   const [category, setCategory] = useState('Rider ETA Inquiry');
   const [message, setMessage] = useState('');
@@ -28,10 +28,16 @@ export function SupportView({
 
   const t = COPY[language];
 
+  const effectiveOrderId = orders.some((o) => o.id === selectedOrderId)
+    ? selectedOrderId
+    : preselectedOrderId && orders.some((o) => o.id === preselectedOrderId)
+    ? preselectedOrderId
+    : orders[0]?.id || '';
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) return;
-    onCreateTicket(selectedOrderId, category, message.trim());
+    if (!message.trim() || !effectiveOrderId) return;
+    onCreateTicket(effectiveOrderId, category, message.trim());
     setMessage('');
     setSubmittedBanner(true);
   };
@@ -87,15 +93,20 @@ export function SupportView({
                 Order Reference
               </span>
               <select
-                value={selectedOrderId}
+                value={effectiveOrderId}
                 onChange={(e) => setSelectedOrderId(e.target.value)}
-                className="w-full min-h-[44px] rounded-lg bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"
+                disabled={orders.length === 0}
+                className="w-full min-h-[44px] rounded-lg bg-light-surface-container-low border border-light-outline-variant px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:outline-none disabled:opacity-60"
               >
-                {orders.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.id} — {o.restaurantName}
-                  </option>
-                ))}
+                {orders.length === 0 ? (
+                  <option value="">No orders yet</option>
+                ) : (
+                  orders.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.id} — {o.restaurantName}
+                    </option>
+                  ))
+                )}
               </select>
             </label>
 
@@ -134,7 +145,7 @@ export function SupportView({
 
             <button
               type="submit"
-              disabled={!message.trim()}
+              disabled={!message.trim() || !effectiveOrderId}
               className="w-full min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-45 transition-colors"
             >
               Submit Ticket
@@ -148,30 +159,36 @@ export function SupportView({
             Recent Tickets
           </h2>
 
-          {tickets.map((ticket) => (
-            <div
-              key={ticket.id}
-              className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-1.5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-mono-md text-light-primary">
-                  {ticket.id} • {ticket.orderId}
-                </span>
-                <span className="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-                  {ticket.status}
+          {tickets.length === 0 ? (
+            <p className="font-body text-body-sm text-light-on-surface-variant">
+              No support tickets yet.
+            </p>
+          ) : (
+            tickets.map((ticket) => (
+              <div
+                key={ticket.id}
+                className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-mono-md text-light-primary">
+                    {ticket.id} • {ticket.orderId}
+                  </span>
+                  <span className="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                    {ticket.status}
+                  </span>
+                </div>
+                <p className="font-label text-label-md text-light-on-surface">
+                  {ticket.category}
+                </p>
+                <p className="font-body text-body-sm text-light-on-surface-variant">
+                  {ticket.message}
+                </p>
+                <span className="font-body text-body-sm text-light-outline">
+                  {ticket.createdAt}
                 </span>
               </div>
-              <p className="font-label text-label-md text-light-on-surface">
-                {ticket.category}
-              </p>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                {ticket.message}
-              </p>
-              <span className="font-body text-body-sm text-light-outline">
-                {ticket.createdAt}
-              </span>
-            </div>
-          ))}
+            ))
+          )}
         </section>
       </main>
     </div>

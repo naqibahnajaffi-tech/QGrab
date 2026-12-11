@@ -109,3 +109,13 @@ export interface UserProfile {
   email: string;
   defaultAddressId: string;
 }
+
+export interface AuthUser {
+  id: number;
+  uid: string;
+  name: string;
+  email: string;
+  phone: string;
+  createdAt: string;
+}
+

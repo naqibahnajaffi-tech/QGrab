@@ -170,35 +170,7 @@ export const RESTAURANTS: Restaurant[] = [
   },
 ];
 
-export const INITIAL_ORDERS: OrderRecord[] = [
-  {
-    id: 'ORD-1002',
-    restaurantId: 'r02',
-    restaurantName: 'Sample Wok Kitchen',
-    destinationArea: 'KL Sentral',
-    destinationFull: 'Test Address 2, KL Sentral, Kuala Lumpur',
-    stage: 3, // Picked Up
-    etaTime: '14:48',
-    etaMinutes: 6,
-    distanceKm: 1.2,
-    handoverPin: '4829',
-    riderName: 'Hafiz Test',
-    riderVehicle: 'Motorcycle',
-    riderPlate: 'TEST001',
-    paymentMethod: 'ONLINE_MOCK',
-    items: [
-      { itemId: 'm04', name: 'Char Kuey Teow', qty: 1, priceSen: 1100 },
-      { itemId: 'm05', name: 'Chicken Rice', qty: 2, priceSen: 1000 },
-    ],
-    subtotalSen: 3100,
-    deliveryFeeSen: 400,
-    platformFeeSen: 100,
-    taxSen: 186,
-    discountSen: 0,
-    totalSen: 3786,
-    createdAt: '14:28',
-  },
-];
+export const INITIAL_ORDERS: OrderRecord[] = [];
 
 export const USER_PROFILES: UserProfile[] = [
   {
@@ -217,16 +189,7 @@ export const USER_PROFILES: UserProfile[] = [
   },
 ];
 
-export const INITIAL_TICKETS: SupportTicket[] = [
-  {
-    id: 'TKT-204',
-    orderId: 'ORD-1002',
-    category: 'Rider ETA Inquiry',
-    message: 'Rider is approaching KL Sentral main lobby drop-off point.',
-    status: 'Open',
-    createdAt: 'Today, 14:41',
-  },
-];
+export const INITIAL_TICKETS: SupportTicket[] = [];
 
 export function formatRM(sen: number): string {
   return `RM ${(sen / 100).toFixed(2)}`;
@@ -279,6 +242,10 @@ export const COPY: Record<
     needHelp: string;
     noResults: string;
     resetFilters: string;
+    signIn: string;
+    signUp: string;
+    account: string;
+    signOut: string;
     stages: [string, string, string, string, string];
   }
 > = {
@@ -327,6 +294,10 @@ export const COPY: Record<
     needHelp: 'Need help? Raise Support Ticket',
     noResults: 'No restaurants match your current filters.',
     resetFilters: 'Show all restaurants',
+    signIn: 'Sign in',
+    signUp: 'Sign up',
+    account: 'Account',
+    signOut: 'Sign out',
     stages: ['Placed', 'Kitchen', 'Ready', 'Picked Up', 'Delivered'],
   },
   BM: {
@@ -374,6 +345,10 @@ export const COPY: Record<
     needHelp: 'Perlukan bantuan? Buka Tiket Sokongan',
     noResults: 'Tiada restoran sepadan dengan penapis anda.',
     resetFilters: 'Papar semua restoran',
+    signIn: 'Log masuk',
+    signUp: 'Daftar',
+    account: 'Akaun',
+    signOut: 'Log keluar',
     stages: ['Dipesan', 'Dapur', 'Sedia', 'Diambil', 'Dihantar'],
   },
 };
